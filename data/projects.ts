@@ -281,6 +281,94 @@ const raw: Omit<Project, "category" | "icon" | "short" | "stat" | "cover">[] = [
       },
     ],
   },
+  {
+    slug: "smartscan-yolo11seg",
+    title: "SmartScan: Segmentasi Tepi Dokumen & Dewarping dengan YOLO11-seg",
+    summary:
+      "Pipeline end-to-end segmentasi poligon dokumen dan pelurusan perspektif otomatis (dewarping) menggunakan YOLO11n-seg pada 5.075 gambar bebas data leakage, dirancang ringan (ONNX ~11,2 MB) untuk aplikasi pemindai web dan mobile.",
+    role: "Proyek riset mandiri (rekayasa dataset, pelatihan model, dan algoritma dewarping). Kode dan notebook tersedia di GitHub.",
+    problem:
+      "Bounding box standar ([x, y, w, h]) gagal menangkap batas dokumen yang difoto miring atau melengkung. Untuk menghasilkan pindaian datar berkualitas scan, sistem harus menyegmentasi poligon batas dokumen secara presisi, mengekstrak tepat 4 titik sudut, dan menerapkan transformasi perspektif (homografi 3×3).",
+    did: [
+      "Menggabungkan dua sumber dataset berbeda menjadi 5.075 gambar: Docs_Scanner dari Roboflow Universe (4.240 gambar dokumen sintetis & kantor) dan Fairscan Dataset (835 foto smartphone dunia nyata dengan bayangan tangan, oklusi jari, struk, dan latar belakang kompleks)",
+      "Menghilangkan data leakage dengan Group-Based Stratified Splitting berdasarkan base_id dokumen sehingga seluruh varian augmentasi tetap berada di split yang sama (0% overlap antara train 4.056, valid 509, dan test 510 gambar)",
+      "Melatih model ringan YOLO11n-seg (~2,85 juta parameter, 9,7 GFLOPs) pada GPU Tesla T4 di Kaggle dan mengekspor bobot ke format ONNX (~11,2 MB)",
+      "Merancang algoritma ekstraksi 4 sudut adaptif berbasis Convex Hull dan pencarian epsilon iteratif cv2.approxPolyDP (dengan fallback titik ekstremal diagonal) sebelum menerapkan cv2.warpPerspective untuk dewarping",
+    ],
+    result: [
+      "Mencapai Mask mAP@50 sebesar 99,40% dan mAP@50-95 sebesar 97,64% (Precision 99,39%, Recall 99,23%, F1-Score 99,31%) pada data uji bebas leakage.",
+      "Kecepatan inferensi ~4,1 ms per frame di GPU dan ~25 ms di CPU mobile dengan ukuran model ONNX ~11,2 MB.",
+      "Model telah diintegrasikan sebagai mesin AI Document Scanner pada backend aplikasi DocuMorph-Studio.",
+    ],
+    limits:
+      "Dataset gabungan masih berfokus pada dokumen datar hingga sedikit melengkung; lipatan kertas ekstrem atau dokumen yang terpotong keluar frame masih memerlukan penyesuaian titik sudut manual di antarmuka pengguna.",
+    stack: ["Python", "YOLO11-seg", "PyTorch", "OpenCV", "ONNX", "Kaggle"],
+    links: [
+      { label: "Kode di GitHub", href: "https://github.com/MuhammadFebriArdiyanSaputra/document-dewarping-yolo11seg" },
+    ],
+    table: {
+      caption: "Hasil evaluasi YOLO11n-seg pada dataset gabungan (5.075 gambar)",
+      head: ["Metrik", "Mask (Segmentasi)", "Bounding Box", "Keterangan"],
+      rows: [
+        ["Precision", "99,39%", "99,03%", "False positive minimal pada latar belakang kompleks"],
+        ["Recall", "99,23%", "99,01%", "Mendeteksi dokumen di bawah bayangan & oklusi jari"],
+        ["F1-Score", "99,31%", "99,02%", "Rata-rata harmonik Precision dan Recall"],
+        ["mAP@50", "99,40%", "99,39%", "Mean Average Precision pada ambang IoU 0,50"],
+        ["mAP@50-95", "97,64%", "97,64%", "Metrik segmentasi ketat standar COCO lintas skala"],
+      ],
+      note: "Dilatih pada GPU Tesla T4 di Kaggle (4.056 train / 509 valid / 510 test, 0% overlap base_id). Kompleksitas: 2.849.467 parameter (~2,85M), 9,7 GFLOPs, inferensi ~4,1 ms GPU / ~25 ms CPU mobile, ONNX ~11,2 MB.",
+    },
+    images: [
+      {
+        src: "/images/smartscan-yolo11seg-preview.jpg",
+        alt: "Visualisasi anotasi poligon dataset gabungan Docs_Scanner dan Fairscan",
+        caption: "Sampel dataset gabungan: Docs_Scanner (atas) dan Fairscan dunia nyata (bawah) dengan anotasi poligon dan titik sudut",
+        wide: true,
+      },
+    ],
+  },
+  {
+    slug: "celep",
+    title: "CELEP — C++ E-Learning & Interactive Course Platform",
+    summary:
+      "Aplikasi web Learning Management System (LMS) full stack berbasis Laravel 10 untuk mempelajari pemrograman C++ secara terstruktur dari dasar hingga proyek akhir, dilengkapi kuis interaktif, code runner, sertifikat PDF otomatis, dan integrasi pembayaran Midtrans.",
+    role: "Pengembang mandiri (Full Stack). Merancang skema database, autentikasi & RBAC, modul kurikulum, serta integrasi payment gateway Midtrans.",
+    problem:
+      "Pembelajaran pemrograman C++ sering terfragmentasi antara teori, latihan soal, dan praktik kompilasi lokal. Diperlukan platform LMS terpadu dengan alur kurikulum bertahap, evaluasi otomatis, serta mekanisme upgrade akses kelas PRO yang aman dan terverifikasi.",
+    did: [
+      "Membangun aplikasi web full stack dengan Laravel 10, PHP 8.2+, Tailwind CSS 3, Alpine.js 3, dan MySQL/MariaDB dengan antarmuka cyber-dark yang responsif",
+      "Menyusun kurikulum terstruktur 6 level: Level 1–3 Gratis (Pengenalan, Variabel & I/O, Percabangan) dan Level 4–6 PRO (Perulangan, Fungsi & Modularitas, serta Proyek Akhir POS Kasir CLI C++ dengan struct, vector, dan fstream)",
+      "Mengimplementasikan kuis pilihan ganda per level dengan penilaian real-time, pelacakan progres belajar per sub-bab, serta Ujian Akhir komprehensif yang menghasilkan sertifikat digital PDF",
+      "Mengintegrasikan Midtrans Snap API untuk upgrade akun ke PRO melalui QRIS, e-wallet (GoPay, DANA, ShopeePay), Virtual Account bank, dan kartu kredit, lengkap dengan callback (/payment/success) dan backend webhook untuk pembaruan status isPremium serta riwayat invoice",
+      "Menerapkan Role-Based Access Control (RBAC) dan middleware gatekeeper untuk memisahkan hak akses Student (Free/PRO) serta panel Administrator untuk mengelola materi, pengguna, dan transaksi",
+    ],
+    result: [
+      "Platform LMS berjalan end-to-end dari registrasi pengguna, akses materi & video, kuis per level, hingga ujian akhir dan penerbitan sertifikat PDF.",
+      "Alur pembayaran Midtrans terotomatisasi dari checkout hingga aktivasi akses PRO dan pencatatan riwayat transaksi.",
+    ],
+    limits:
+      "Integrasi pembayaran dikonfigurasi pada mode Midtrans Sandbox untuk pengujian, serta eksekusi code runner online memerlukan lingkungan compiler yang terisolasi pada server produksi.",
+    stack: ["Laravel 10", "PHP", "MySQL", "Tailwind CSS", "Alpine.js", "Midtrans"],
+    links: [{ label: "Kode di GitHub", href: "https://github.com/MuhammadFebriArdiyanSaputra/CELEP" }],
+    images: [
+      {
+        src: "/images/dashboard-CELEP.png",
+        alt: "Dashboard silabus dan materi kursus CELEP",
+        caption: "Halaman Ruang Belajar: Silabus 6 level terstruktur (Level 1–3 Gratis dan Level 4–6 PRO dengan proteksi akses)",
+      },
+      {
+        src: "/images/materi-celep.png",
+        alt: "Halaman materi pembelajaran C++ di CELEP",
+        caption: "Halaman Materi: Tujuan pembelajaran, embed video tutorial, dan penjelasan sintaks C++",
+      },
+      {
+        src: "/images/Code-Editor-CELEP.png",
+        alt: "Code editor C++ interaktif pada CELEP",
+        caption: "Fitur Coba Sendiri: Editor dan runner kode C++ (g++) interaktif dengan dukungan input dan output konsol",
+        wide: true,
+      },
+    ],
+  },
 ];
 
 const meta: Record<string, Pick<Project, "category" | "icon" | "short" | "stat" | "cover">> = {
@@ -328,6 +416,25 @@ const meta: Record<string, Pick<Project, "category" | "icon" | "short" | "stat" 
       { src: "/images/menu-bersihkan&scan-documorph.png", alt: "Tampilan AI Document Scanner DocuMorph Studio" },
     ],
   },
+  "smartscan-yolo11seg": {
+    category: "Machine learning",
+    icon: "scan",
+    short: "Segmentasi tepi dokumen presisi dan dewarping perspektif otomatis dengan YOLO11n-seg bebas data leakage.",
+    stat: { value: "97,64%", label: "mAP@50-95 mask segmentasi (2,85M parameter)" },
+    cover: [
+      { src: "/images/smartscan-yolo11seg-preview.jpg", alt: "Sampel dataset gabungan Docs_Scanner dan Fairscan" },
+    ],
+  },
+  celep: {
+    category: "Full stack",
+    icon: "cog",
+    short: "Platform e-learning C++ berbasis Laravel 10 dengan kurikulum 6 level, code editor interaktif, dan pembayaran Midtrans.",
+    stat: { value: "6 Level", label: "kurikulum C++ (Free & PRO via Midtrans)" },
+    cover: [
+      { src: "/images/dashboard-CELEP.png", alt: "Dashboard silabus dan materi kursus CELEP" },
+      { src: "/images/Code-Editor-CELEP.png", alt: "Code editor C++ interaktif pada CELEP" },
+    ],
+  },
 };
 
 const order = [
@@ -336,6 +443,8 @@ const order = [
   "deteksi-kerusakan-jalan-efficientdet",
   "analisis-churn",
   "documorph-studio",
+  "smartscan-yolo11seg",
+  "celep",
 ];
 
 export const projects: Project[] = order.map((slug) => {
