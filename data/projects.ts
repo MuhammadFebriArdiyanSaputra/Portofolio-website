@@ -133,10 +133,13 @@ const raw: Omit<Project, "category" | "icon" | "short" | "stat" | "cover">[] = [
       "Mengembangkan fitur registrasi surat masuk mandiri berbasis unggah berkas PDF serta menghubungkan alur penerimaan surat masuk eksternal yang didisposisikan oleh admin",
       "Membangun manajemen profil aparatur dengan fitur tanda tangan digital transparan (PNG) untuk e-signing dan integrasi pemotong foto profil 1:1 berbasis Cropper.js (rotasi dan zoom)",
       "Berkolaborasi merancang skema basis data relasional (users, surats, surat_penandatangan, disposis), hak akses peran (RoleMiddleware), dan alur persetujuan terintegrasi",
+      "Memperketat keamanan alur surat: membatasi aksi persetujuan/penolakan dan akses berkas sesuai kepemilikan serta giliran penandatangan, serta membersihkan rute yatim",
+      "Menyusun suite pengujian otomatis PHPUnit (14 Feature test & Unit test untuk alur surat, RBAC, penomoran otomatis, keamanan, dan pemeriksaan rute) serta pipeline CI GitHub Actions dengan MySQL 8.0 dan Laravel Pint",
     ],
     result: [
       "Alur siklus persuratan dinas berjalan penuh dari hulu ke hilir: penyusunan draft oleh pegawai, verifikasi sekuensial oleh pimpinan, penomoran resmi otomatis berbasis klasifikasi arsip oleh admin, hingga ekspor PDF A4 ber-QR Code.",
       "Menghilangkan hambatan birokrasi dan keterlambatan tanda tangan fisik saat pimpinan bertugas di luar kantor berkat validasi digital berbasis web.",
+      "Keandalan alur, kontrol akses RBAC, dan keamanan rute terverifikasi otomatis melalui PHPUnit dan GitHub Actions CI pada setiap perubahan kode.",
     ],
     limits:
       "Pengembangan ke depan: penyediaan rute publik verifikasi naskah (/verify-surat/{id}) untuk validasi pemindaian QR Code pada dokumen fisik cetak, serta penambahan isolasi hak akses data antar-admin untuk surat masuk eksternal.",
@@ -149,6 +152,8 @@ const raw: Omit<Project, "category" | "icon" | "short" | "stat" | "cover">[] = [
       "Alpine.js",
       "DomPDF",
       "Cropper.js",
+      "PHPUnit",
+      "GitHub Actions",
     ],
     links: [{ label: "Kode di GitHub", href: "https://github.com/Aldoptma0704/SIDORA" }],
     images: [
@@ -238,15 +243,18 @@ const raw: Omit<Project, "category" | "icon" | "short" | "stat" | "cover">[] = [
       "Mengimplementasikan fitur smart watermark removal: pembersihan watermark CamScanner dan header/footer pada level vektor PDF asli tanpa merusak font/mengaburkan halaman, serta OpenCV inpainting untuk watermark gambar",
       "Menerapkan arsitektur Zero Data Retention: file masukan dan hasil diproses secara ephemeral dan langsung dihancurkan seketika setelah diunduh (via FastAPI BackgroundTask) serta dibersihkan rutin oleh worker otomatis",
       "Merancang antarmuka web modern yang responsif (Plus Jakarta Sans) dengan drag-and-drop urutan halaman PDF dan kanvas penyesuaian poligon sudut dokumen yang ramah layar sentuh",
+      "Memperkuat keamanan backend (security.py): validasi magic bytes file signature, sanitasi nama file dan header HTTP (anti path-traversal & CRLF injection), pembatasan ukuran upload/batch (maks. 50 MB/file, 50 file atau 150 MB/batch), serta hardening rate limiting pada proxy header",
+      "Mengoptimasi konsumsi memori YOLOv11 agar berjalan di lingkungan 512 MB RAM (seperti Render) dan memakai PyTorch CPU-only pada Docker build untuk mempercepat CI serta memperkecil ukuran image",
+      "Membangun 8 modul pengujian otomatis pytest (smoke, merge/split, validasi keamanan, zero retention, isolasi konkurensi, kompresi/watermark, konversi, dan scanner) serta pipeline CI/CD Jenkinsfile (Ruff lint, Bandit SAST, cek sintaks JS, pytest, dan Docker build)",
     ],
     result: [
       "Mendukung konversi dua arah dokumen kantor (Word, Excel, PowerPoint) serta ekspor ke format Markdown ramah AI ingestion/LLM",
       "Engine kompresi 4-tier (Low, Medium, High, Extreme) dengan ekstraksi dan resampling grafis raster internal",
       "Pembersihan watermark vektor secara lossless dan pemindaian dokumen cerdas berkat model YOLOv11-seg",
-      "Arsitektur cloud-ready yang siap dideploy secara efisien (Frontend Vercel dan Backend Hugging Face Spaces Docker 16 GB RAM)",
+      "Arsitektur cloud-ready yang teruji otomatis (8 suite pytest, Ruff, Bandit SAST, Jenkins CI) dan telah dioptimasi agar dapat berjalan efisien di lingkungan 512 MB RAM maupun container Docker CPU-only",
     ],
     limits:
-      "Inferensi model deep learning YOLOv11-seg membutuhkan alokasi memori yang memadai (disarankan 16 GB RAM di lingkungan cloud/Hugging Face Spaces). Fitur konversi berbasis format Microsoft Office tertentu membutuhkan headless engine atau dependensi pendukung lokal (Ghostscript dan Poppler) untuk ekstraksi tabel Camelot.",
+      "Meski konsumsi memori YOLOv11-seg sudah dioptimasi untuk lingkungan 512 MB RAM, pemrosesan batch dokumen besar secara bersamaan tetap membutuhkan alokasi memori yang memadai. Fitur konversi berbasis format Microsoft Office tertentu membutuhkan headless engine atau dependensi pendukung lokal (Ghostscript dan Poppler) untuk ekstraksi tabel Camelot.",
     stack: [
       "Python",
       "FastAPI",
@@ -258,6 +266,8 @@ const raw: Omit<Project, "category" | "icon" | "short" | "stat" | "cover">[] = [
       "ReportLab",
       "JavaScript",
       "Docker",
+      "Pytest",
+      "Jenkins",
     ],
     links: [
       { label: "Kode di GitHub", href: "https://github.com/MuhammadFebriArdiyanSaputra/converter-app" },
@@ -341,9 +351,10 @@ const raw: Omit<Project, "category" | "icon" | "short" | "stat" | "cover">[] = [
       "Mengimplementasikan kuis pilihan ganda per level dengan penilaian real-time, pelacakan progres belajar per sub-bab, serta Ujian Akhir komprehensif yang menghasilkan sertifikat digital PDF",
       "Mengintegrasikan Midtrans Snap API untuk upgrade akun ke PRO melalui QRIS, e-wallet (GoPay, DANA, ShopeePay), Virtual Account bank, dan kartu kredit, lengkap dengan callback (/payment/success) dan backend webhook untuk pembaruan status isPremium serta riwayat invoice",
       "Menerapkan Role-Based Access Control (RBAC) dan middleware gatekeeper untuk memisahkan hak akses Student (Free/PRO) serta panel Administrator untuk mengelola materi, pengguna, dan transaksi",
+      "Menambahkan autentikasi OAuth (Social Login Google & Facebook) serta rute verifikasi keaslian sertifikat digital berbasis nomor seri (/sertifikat/verify/{serial})",
     ],
     result: [
-      "Platform LMS berjalan end-to-end dari registrasi pengguna, akses materi & video, kuis per level, hingga ujian akhir dan penerbitan sertifikat PDF.",
+      "Platform LMS berjalan end-to-end dari registrasi pengguna (termasuk OAuth sosial), akses materi & video, kuis per level, hingga ujian akhir serta penerbitan dan verifikasi sertifikat PDF.",
       "Alur pembayaran Midtrans terotomatisasi dari checkout hingga aktivasi akses PRO dan pencatatan riwayat transaksi.",
     ],
     limits:
@@ -368,6 +379,38 @@ const raw: Omit<Project, "category" | "icon" | "short" | "stat" | "cover">[] = [
         wide: true,
       },
     ],
+  },
+  {
+    slug: "buku-tenagakerja",
+    title: "Buku Data Ketenagakerjaan Provinsi Lampung",
+    summary:
+      "Aplikasi web interaktif berbasis React 19, Vite, dan Tailwind CSS v4 untuk menyajikan 12 bab data ketenagakerjaan Provinsi Lampung (2022–2024) lengkap dengan grafik Chart.js, peta choropleth Leaflet, dan ekspor PDF A4 landscape.",
+    role: "Pengembang mandiri (Full Stack / Frontend). Memigrasi arsitektur dari Laravel 12 menjadi static site React + Vite yang ringan dan cepat.",
+    problem:
+      "Buku Data Ketenagakerjaan Provinsi Lampung sebelumnya berbentuk dokumen statis sehingga pembaca sulit menelusuri puluhan tabel antar-bab, membandingkan tren antar-kabupaten/kota secara visual, maupun mencetak tabel lebar secara utuh.",
+    did: [
+      "Merancang ulang dan memigrasi aplikasi dari Laravel 12 ke arsitektur static site murni berbasis React 19, Vite 5, dan Tailwind CSS v4 dengan navigasi 12 bab dinamis dari JSON",
+      "Membangun visualisasi grafik interaktif (bar, line, pie, doughnut, radar) menggunakan Chart.js (react-chartjs-2) serta kartu ringkasan statistik responsif",
+      "Mengintegrasikan peta choropleth interaktif per kabupaten/kota Provinsi Lampung menggunakan Leaflet (react-leaflet) dan file GeoJSON",
+      "Merancang tata letak cetak @media print khusus A4 landscape agar tabel data yang lebar dan panjang dapat diekspor ke PDF secara utuh multi-halaman",
+      "Menambahkan ESLint, pengujian otomatis Vitest + React Testing Library (uji komponen UI dan validasi integritas seluruh dataset JSON), serta pipeline CI GitHub Actions",
+    ],
+    result: [
+      "Seluruh 12 bab data ketenagakerjaan Provinsi Lampung (kompilasi Disnaker 2022–2024) dapat diakses secara interaktif tanpa memerlukan server backend.",
+      "Integritas seluruh file JSON data dan komponen UI terverifikasi otomatis oleh Vitest dan GitHub Actions CI pada setiap pembaruan.",
+    ],
+    limits:
+      "Menggunakan dataset JSON statis kompilasi Buku Tenaga Kerja Provinsi Lampung 2025 (periode 2022–2024) tanpa koneksi API atau pembaruan basis data real-time.",
+    stack: [
+      "React 19",
+      "Vite",
+      "Tailwind CSS",
+      "Chart.js",
+      "Leaflet",
+      "Vitest",
+      "GitHub Actions",
+    ],
+    links: [{ label: "Kode di GitHub", href: "https://github.com/MuhammadFebriArdiyanSaputra/buku-tenagakerja" }],
   },
 ];
 
@@ -435,6 +478,13 @@ const meta: Record<string, Pick<Project, "category" | "icon" | "short" | "stat" 
       { src: "/images/Code-Editor-CELEP.png", alt: "Code editor C++ interaktif pada CELEP" },
     ],
   },
+  "buku-tenagakerja": {
+    category: "Full stack",
+    icon: "chart",
+    short: "Aplikasi web interaktif React + Vite untuk 12 bab data ketenagakerjaan Lampung (2022–2024) dengan Chart.js dan peta Leaflet.",
+    stat: { value: "12 Bab", label: "data ketenagakerjaan interaktif & peta GeoJSON" },
+    cover: [],
+  },
 };
 
 const order = [
@@ -445,6 +495,7 @@ const order = [
   "documorph-studio",
   "smartscan-yolo11seg",
   "celep",
+  "buku-tenagakerja",
 ];
 
 export const projects: Project[] = order.map((slug) => {
@@ -455,8 +506,8 @@ export const projects: Project[] = order.map((slug) => {
 export const skills = [
   { group: "Data", items: ["Excel (pivot, rumus IFS, XLOOKUP, INDEX, FILTER)", "Looker Studio", "Pembersihan data", "SQL (dasar)"] },
   { group: "Machine learning", items: ["Python", "Pandas", "NumPy", "EfficientDet", "YOLOv8 / YOLOv11", "OpenCV"] },
-  { group: "Web", items: ["Laravel", "FastAPI", "Next.js"] },
+  { group: "Web", items: ["Laravel", "FastAPI", "Next.js", "React", "Vite"] },
   { group: "Bahasa pemrograman", items: ["Python", "PHP", "TypeScript", "JavaScript"] },
   { group: "Database", items: ["MySQL", "PostgreSQL"] },
-  { group: "Lainnya", items: ["Git", "Docker"] },
+  { group: "Lainnya", items: ["Git", "Docker", "Pytest", "Vitest", "GitHub Actions"] },
 ];
