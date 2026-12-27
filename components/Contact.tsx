@@ -1,6 +1,6 @@
 import React from "react";
 import { cvs } from "@/data/cv";
-import { Download, GitBranch, Mail, Send, type LucideProps } from "lucide-react";
+import { Eye, GitBranch, Mail, Send, type LucideProps } from "lucide-react";
 
 interface ContactLink {
   label: string;
@@ -83,10 +83,11 @@ export default function Contact() {
               <a
                 key={cv.href}
                 href={cv.href}
-                download={cv.filename}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-line px-5 py-3 font-semibold text-night hover:brightness-95"
               >
-                <Download size={18} aria-hidden /> {cv.label}
+                <Eye size={18} aria-hidden /> Lihat {cv.label}
               </a>
             ))}
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Download } from "lucide-react";
+import { ChevronDown, Eye } from "lucide-react";
 import { cvs } from "@/data/cv";
 
 export default function CvMenu() {
@@ -33,7 +33,7 @@ export default function CvMenu() {
         aria-haspopup="true"
         className="inline-flex items-center gap-2 rounded-lg border border-white/40 px-5 py-3 font-medium hover:bg-white/10"
       >
-        <Download size={18} aria-hidden /> Unduh CV
+        <Eye size={18} aria-hidden /> Lihat CV
         <ChevronDown
           size={16}
           aria-hidden
@@ -47,7 +47,8 @@ export default function CvMenu() {
             <li key={cv.href}>
               <a
                 href={cv.href}
-                download={cv.filename}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
                 className="flex flex-col px-4 py-3 hover:bg-line/25"
               >

@@ -10,13 +10,13 @@ export const cvs: Cv[] = [
   {
     label: "CV Bahasa Indonesia",
     note: "Untuk perusahaan dan instansi di Indonesia",
-    href: "/cv-id.pdf",
+    href: "/cv_id.pdf",
     filename: "CV-M-Febri-Ardiyan-Saputra-ID.pdf",
   },
   {
     label: "CV English",
     note: "For international or English-language applications",
-    href: "/cv-en.pdf",
+    href: "/cv_en.pdf",
     filename: "CV-M-Febri-Ardiyan-Saputra-EN.pdf",
   },
 ];

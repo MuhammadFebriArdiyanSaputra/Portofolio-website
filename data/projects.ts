@@ -410,7 +410,22 @@ const raw: Omit<Project, "category" | "icon" | "short" | "stat" | "cover">[] = [
       "Vitest",
       "GitHub Actions",
     ],
-    links: [{ label: "Kode di GitHub", href: "https://github.com/MuhammadFebriArdiyanSaputra/buku-tenagakerja" }],
+    links: [
+      { label: "Kode di GitHub", href: "https://github.com/MuhammadFebriArdiyanSaputra/buku-tenagakerja" },
+      { label: "Buka demo", href: "https://buku-tenagakerja.vercel.app/" },
+    ],
+    images: [
+      {
+        src: "/images/penduduk-yang-bekerja.png",
+        alt: "Visualisasi data penduduk yang bekerja di Buku Data Ketenagakerjaan Provinsi Lampung",
+        caption: "Halaman Penduduk Bekerja: Grafik interaktif Chart.js, ringkasan statistik, dan tabel data ketenagakerjaan",
+      },
+      {
+        src: "/images/kata-pengantar.png",
+        alt: "Halaman Kata Pengantar Buku Data Ketenagakerjaan Provinsi Lampung",
+        caption: "Halaman Pengantar & Navigasi 12 Bab: Tata letak responsif dengan sidebar navigasi dinamis",
+      },
+    ],
   },
 ];
 
@@ -483,7 +498,10 @@ const meta: Record<string, Pick<Project, "category" | "icon" | "short" | "stat" 
     icon: "chart",
     short: "Aplikasi web interaktif React + Vite untuk 12 bab data ketenagakerjaan Lampung (2022–2024) dengan Chart.js dan peta Leaflet.",
     stat: { value: "12 Bab", label: "data ketenagakerjaan interaktif & peta GeoJSON" },
-    cover: [],
+    cover: [
+      { src: "/images/penduduk-yang-bekerja.png", alt: "Visualisasi data penduduk bekerja Buku Tenaga Kerja Lampung" },
+      { src: "/images/kata-pengantar.png", alt: "Halaman pengantar Buku Tenaga Kerja Lampung" },
+    ],
   },
 };
 
